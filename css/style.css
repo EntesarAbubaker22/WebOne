@@ -1,0 +1,357 @@
+/* Make footer stick to bottom */
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;   /* Pushes footer to bottom */
+}
+
+/* -------- GLOBAL -------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f4f6f8;
+    color: #333;
+}
+
+/* -------- NAVBAR -------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 50px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-size: 16px;
+    color: #333;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active {
+    color: #0077ff;
+}
+
+/* -------- HERO SECTION -------- */
+.hero {
+    height: 90vh;
+    background: url('../images/hero.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h2 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    background: #0077ff;
+    padding: 12px 28px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #005fcc;
+}
+
+.btn.small {
+    padding: 8px 18px;
+}
+/* -------- DESTINATIONS GRID -------- */
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 50px;
+}
+
+/* -------- CARD -------- */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.3s;
+    
+    /* أهم نقطة لضبط الكلام والزر */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* الصورة تبقى كما هي */
+.card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+/* جسم النص داخل الكارد */
+.card-body {
+    padding: 15px;
+    flex-grow: 1;   /* يجعل النص يتمدّد لرفع الزر للأسفل */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.btn.small {
+    width: 140px;        /* عرض ثابت */
+    height: 40px;        /* ارتفاع ثابت */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0;          /* منع تفكك الحجم */
+    background: #0077ff;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 0 auto;      /* يجعلها في المنتصف تمامًا */
+    margin-top: auto;    /* يبقي الزر في أسفل الكارد */
+}
+
+
+
+/* -------- DETAILS PAGE -------- */
+
+.destination-details {
+    display: flex;
+    align-items: center;            /* محاذاة النص عمودياً مع الصورة */
+    justify-content: space-between; /* توزيع متوازن */
+    gap: 40px;
+    padding: 60px 80px;
+}
+
+.destination-details img {
+    width: 50%;
+    max-height: 500px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* صندوق النص */
+.destination-details .info {
+    width: 50%;
+    padding-right: 20px;
+}
+
+.destination-details .info h2 {
+    font-size: 34px;
+    margin-bottom: 18px;
+    font-weight: 700;
+}
+
+.destination-details .info p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 25px;
+    max-width: 550px;  /* منع النص من الامتداد كثيراً */
+}
+
+/* زر الحجز */
+.btn {
+    display: inline-block;
+    background: #0d6efd;
+    color: white;
+    padding: 12px 26px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #084298;
+    transform: translateY(-2px);
+}
+
+/* ------- RESPONSIVE ------- */
+@media (max-width: 900px) {
+    .destination-details {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    .destination-details img,
+    .destination-details .info {
+        width: 100%;
+    }
+
+    .destination-details .info p {
+        max-width: 100%;
+        margin: auto;
+    }
+}
+
+/* -------- BOOKING FORM -------- */
+.booking-form {
+    width: 50%;
+    margin: auto;
+    padding: 40px;
+}
+
+label {
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin: 10px 0 20px;
+}
+.card-slider {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    height: 420px;
+    padding-top: 20px;
+    overflow: hidden;
+}
+
+.card {
+    width: 260px;
+    height: 360px;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transform: scale(0.8);
+    transition: all 0.6s ease-in-out;
+    opacity: 0.5;
+}
+
+.card.active {
+    transform: scale(1) translateY(-15px);
+    opacity: 1;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card h2 {
+    margin: 10px 15px 5px;
+}
+
+.card p {
+    margin: 0 15px 10px;
+    font-size: 14px;
+}
+
+
+
+/* ---- TEXT OVER IMAGE ---- */
+.hero-content {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: white;
+    width: 80%;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.7);
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.hero-content .btn {
+    padding: 12px 28px;
+    background: #0d6efd;
+    color: white;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.hero-content .btn:hover {
+    background: #084298;
+}
+
+/* -------- FOOTER -------- */
+footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    width: 100%;
+}
