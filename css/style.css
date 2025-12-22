@@ -291,6 +291,22 @@ select {
     transform: scale(1) translateY(-15px);
     opacity: 1;
 }
+/* ===== Hover Mode (ضعه بعد card-slider و card و card.active) ===== */
+.card-slider.hover-mode .card {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+.card-slider.hover-mode .card.hovered {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(-15px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  z-index: 10;
+  cursor: pointer;
+}
 
 .card img {
     width: 100%;

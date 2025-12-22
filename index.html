@@ -59,22 +59,9 @@
 
 
 </body>
-<script>
-let index = 0;
-const cards = document.querySelectorAll('.card');
 
-function showCards() {
-    cards.forEach((card, i) => {
-        card.classList.remove('active');
-    });
+<script src="js/main.js" defer></script>
 
-    cards[index].classList.add('active');
-    index = (index + 1) % cards.length;
-}
-
-setInterval(showCards, 3500);
-
-</script>
 
 
 </html>
