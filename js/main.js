@@ -1,18 +1,17 @@
 console.log("Travel Website Loaded Successfully!");
 
 document.addEventListener("DOMContentLoaded", () => {
-  let index = 0;
-
   const slider = document.querySelector(".card-slider");
   const cards = document.querySelectorAll(".card");
 
   if (!slider || cards.length === 0) return;
 
+  let index = 0;
   let intervalId = null;
   const intervalTime = 3500;
 
   function showCard(i) {
-    cards.forEach((card) => card.classList.remove("active"));
+    cards.forEach((c) => c.classList.remove("active"));
     cards[i].classList.add("active");
   }
 
@@ -25,23 +24,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function stopAutoPlay() {
-    if (intervalId) {
-      clearInterval(intervalId);
-      intervalId = null;
-    }
+    if (intervalId) clearInterval(intervalId);
+    intervalId = null;
   }
 
-  // تشغيل أول كارد
   showCard(index);
   index = (index + 1) % cards.length;
   startAutoPlay();
 
-  // Hover behavior
+  // Hover mode (اختياري)
   cards.forEach((card) => {
     card.addEventListener("mouseenter", () => {
       stopAutoPlay();
       slider.classList.add("hover-mode");
-
       cards.forEach((c) => c.classList.remove("hovered"));
       card.classList.add("hovered");
     });

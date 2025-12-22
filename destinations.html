@@ -1,78 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
-<head >
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Destinations</title>
-    <link rel="stylesheet" href="css/style.css">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destinations</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<main>
 
-<header class="navbar">
+<body>
+  <header class="navbar">
     <h1 class="logo">Travel Destinations</h1>
     <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="destinations.html" class="active">Destinations</a></li>
-        <li><a href="booking.html">Booking</a></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destinations.html" class="active">Destinations</a></li>
+      <li><a href="booking.html">Booking</a></li>
     </ul>
-</header>
+  </header>
 
-<section class="destinations-grid">
+  <main>
+    <!-- ✅ لو تبغى نفس تصميم index (سلايدر) بدل grid:
+         غيّر class من destinations-grid إلى card-slider -->
+    <section class="card-slider">
 
-    <!-- Switzerland -->
-    <div class="card">
-        <img src="images/f5dab6_1ee247eb920f4e4c9db6868eaf930c6b~mv2.avif" alt="Switzerland">
-
-        <div class="card-body">
-            <h3>Switzerland</h3>
-            <p>A breathtaking country known for its mountains, lakes, and luxury escapes.</p>
-        </div>
-
+      <div class="card active">
+        <img src="images/f5dab6_1ee247eb920f4e4c9db6868eaf930c6b~mv2.avif" alt="Switzerland" />
+        <h2>Switzerland</h2>
+        <p>Majestic mountains and unforgettable adventures.</p>
         <a href="Switzerland — destination-details-switzerland.html" class="btn small">View Details</a>
-    </div>
+      </div>
 
-    <!-- Paris -->
-    <div class="card">
-        <img src="images/تنزيل.jfif" alt="Paris">
-
-        <div class="card-body">
-            <h3>Paris</h3>
-            <p>The city of lights and timeless beauty.</p>
-        </div>
-
+      <div class="card">
+        <img src="images/تنزيل.jfif" alt="Paris" />
+        <h2>Paris</h2>
+        <p>The city of lights and timeless beauty.</p>
         <a href="paris.html" class="btn small">View Details</a>
-    </div>
+      </div>
 
-    <!-- Maldives -->
-    <div class="card">
-        <img src="images/Landscape-resizer-for-socials-posting-2024-12-10T093800.227.webp" alt="Maldives">
-
-        <div class="card-body">
-            <h3>Maldives</h3>
-            <p>Crystal-clear waters and perfect tropical escapes.</p>
-        </div>
-
+      <div class="card">
+        <img src="images/Landscape-resizer-for-socials-posting-2024-12-10T093800.227.webp" alt="Maldives" />
+        <h2>Maldives</h2>
+        <p>Crystal-clear waters and perfect tropical escapes.</p>
         <a href="maldives.html" class="btn small">View Details</a>
-    </div>
+      </div>
 
-    <!-- Dubai -->
-    <div class="card">
-        <img src="images/68d3d07dac93b.jpeg" alt="Dubai">
-
-        <div class="card-body">
-            <h3>Dubai</h3>
-            <p>A futuristic city with luxury experiences.</p>
-        </div>
-
+      <div class="card">
+        <img src="images/68d3d07dac93b.jpeg" alt="Dubai" />
+        <h2>Dubai</h2>
+        <p>A futuristic city with luxury experiences.</p>
         <a href="dubai.html" class="btn small">View Details</a>
-    </div>
+      </div>
 
-</section>
+    </section>
+  </main>
 
-
-
-</main>
-<footer>
+  <footer>
     <p>© 2025 Travel Destinations — All Rights Reserved.</p>
-</footer>
+  </footer>
+
+  <!-- ✅ إذا تبغى نفس حركة index (وقت + hover-mode) -->
+  <script src="js/main.js" defer></script>
+</body>
 </html>
