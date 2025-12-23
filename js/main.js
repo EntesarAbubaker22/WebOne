@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
   index = (index + 1) % cards.length;
   startAutoPlay();
 
-  // Hover mode (اختياري)
+  
   cards.forEach((card) => {
     card.addEventListener("mouseenter", () => {
       stopAutoPlay();
